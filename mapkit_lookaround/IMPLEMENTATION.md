@@ -39,18 +39,18 @@ After completing a task, if you added any TODOs to the code or didn't fully impl
 
 ## Phase 2: Flutter Widget Implementation
 
-- [ ] Create `lib/mapkit_lookaround.dart`.
-- [ ] Implement the `BadgePosition` enum as defined in the design.
-- [ ] Implement the `LookAroundPreview` `StatelessWidget`. Include `latitude`, `longitude`, `allowsNavigation`, and `badgePosition` as properties.
-- [ ] In the `LookAroundPreview` `build` method:
+- [x] Create `lib/mapkit_lookaround.dart`.
+- [x] Implement the `BadgePosition` enum as defined in the design.
+- [x] Implement the `LookAroundPreview` `StatefulWidget`. Include `latitude`, `longitude`, `allowsNavigation`, and `badgePosition` as properties.
+- [x] In the `LookAroundPreview` `build` method:
     - Add an `if (defaultTargetPlatform != TargetPlatform.iOS)` check to return `SizedBox.shrink()` on non-iOS platforms.
     - For iOS, return a `UiKitView`.
     - Configure `UiKitView` with a `viewType` (e.g., `com.example/mapkit_lookaround_preview`).
     - Pass `latitude`, `longitude`, `allowsNavigation`, and `badgePosition` as `creationParams`.
     - Wrap the `UiKitView` in a `GestureDetector` to detect taps.
-- [ ] Define a `MethodChannel` for communication between Flutter and native.
-- [ ] Implement `onPlatformViewCreated` for the `UiKitView` to set up the `MethodChannel` listener.
-- [ ] In the `GestureDetector`'s `onTap` callback, invoke a method on the `MethodChannel` (e.g., `presentFullScreen`) to notify the native side.
+- [x] Define a `MethodChannel` for communication between Flutter and native.
+- [x] Implement `onPlatformViewCreated` for the `UiKitView` to set up the `MethodChannel` listener.
+- [x] In the `GestureDetector`'s `onTap` callback, invoke a method on the `MethodChannel` (e.g., `presentFullScreen`) to notify the native side.
 
 ```text
 After completing a task, if you added any TODOs to the code or didn't fully implement anything, make sure to add new tasks so that you can come back and complete them later.
@@ -58,15 +58,34 @@ After completing a task, if you added any TODOs to the code or didn't fully impl
 
 ### Verification for Phase 2
 
-- [ ] Create/modify unit tests for testing the widget's behavior and parameter passing.
-- [ ] Run the `dart_fix` tool to clean up the code.
-- [ ] Run the `analyze_files` tool and fix any issues.
-- [ ] Run any tests to make sure they all pass.
-- [ ] Run `dart_format` to ensure correct formatting.
-- [ ] Re-read this `IMPLEMENTATION.md` file to see what, if anything, has changed in the implementation plan, and if it has changed, take care of anything the changes imply.
+- [x] Create/modify unit tests for testing the widget's behavior and parameter passing.
+- [x] Run the `dart_fix` tool to clean up the code.
+- [x] Run the `analyze_files` tool and fix any issues.
+- [x] Run any tests to make sure they all pass.
+- [x] Run `dart_format` to ensure correct formatting.
+- [x] Re-read this `IMPLEMENTATION.md` file to see what, if anything, has changed in the implementation plan, and if it has changed, take care of anything the changes imply.
 - [ ] Update the `IMPLEMENTATION.md` file with the current state, including any learnings, surprises, or deviations in the Journal section. Check off any checkboxes of items that have been completed.
 - [ ] Use `git diff` to verify the changes that have been made, and create a suitable commit message for any changes, following any guidelines you have about commit messages. Present the change message to the user for approval.
 - [ ] Wait for approval. Do not commit the changes or move on to the next phase of implementation until the user approves the commit.
+
+### Journal
+
+### Phase 2: Flutter Widget Implementation - Completed
+
+- **Actions:**
+    - Replaced boilerplate in `lib/mapkit_lookaround.dart` with a `StatefulWidget` for `LookAroundPreview`.
+    - Implemented the `BadgePosition` enum.
+    - Configured the `UiKitView` with creation parameters and a `GestureDetector` for tap handling.
+    - Set up a `MethodChannel` in the widget's state to communicate with the native side.
+    - Removed the now-unused `mapkit_lookaround_method_channel.dart` and `mapkit_lookaround_platform_interface.dart` files.
+    - Updated the example app to use the `LookAroundPreview` widget.
+    - Updated the integration test to verify the rendering of the `LookAroundPreview` widget.
+- **Learnings:**
+    - A `StatefulWidget` is necessary to properly manage the lifecycle of a `MethodChannel` associated with a platform view. Attempting to modify a `GestureDetector`'s `onTap` callback within `onPlatformViewCreated` of a `StatelessWidget` is not a viable approach.
+- **Surprises:**
+    - The initial implementation using a `StatelessWidget` caused analysis errors due to attempting to assign to a final property.
+- **Deviations:**
+    - The implementation was changed from a `StatefulWidget` to a `StatefulWidget` to correctly handle the `MethodChannel`.
 
 ---
 
