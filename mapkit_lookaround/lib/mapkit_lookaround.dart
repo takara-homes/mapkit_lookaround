@@ -2,9 +2,27 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-enum BadgePosition { bottomLeading, bottomTrailing }
+enum BadgePosition {
+  bottomTrailing,
+  topLeading,
+  topTrailing,
+}
 
 class LookAroundPreview extends StatefulWidget {
+  static const MethodChannel _channel = MethodChannel('com.example/mapkit_lookaround');
+
+  static Future<bool> isLookAroundAvailable({
+    required double latitude,
+    required double longitude,
+  }) async {
+    if (defaultTargetPlatform != TargetPlatform.iOS) {
+      return false;
+    }
+    return await _channel.invokeMethod('isLookAroundAvailable', {
+      'latitude': latitude,
+      'longitude': longitude,
+    });
+  }
   final double latitude;
   final double longitude;
   final bool allowsNavigation;

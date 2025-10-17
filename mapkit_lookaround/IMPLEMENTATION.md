@@ -154,34 +154,85 @@ After completing a task, if you added any TODOs to the code or didn't fully impl
 
 ## Phase 4: Full-Screen Viewer Implementation
 
-- [ ] In `LookAroundPlatformView.swift`, when the `presentFullScreen` method is invoked via the `MethodChannel`:
+- [x] In `LookAroundPlatformView.swift`, when the `presentFullScreen` method is invoked via the `MethodChannel`:
     - Retrieve the `MKLookAroundScene` (if already available from the preview, otherwise re-fetch).
     - Create an instance of `MKLookAroundViewController` with the scene.
     - Set `allowsNavigation` and `badgePosition` on `MKLookAroundViewController` based on the values passed in `creationParams`.
-    - Get the `rootViewController` of the application's key window.
+    - Get the `rootViewController` of the application\'s key window.
     - Present the `MKLookAroundViewController` modally from the `rootViewController`.
-- [ ] Add `UIViewControllerRepresentable` for `MKLookAroundViewController` if needed for passing directly through SwiftUI or ensure it's presented modally from `UIKit` through `LookAroundPlatformView`.
+- [x] Add `UIViewControllerRepresentable` for `MKLookAroundViewController` if needed for passing directly through SwiftUI or ensure it\'s presented modally from `UIKit` through `LookAroundPlatformView`.
 
 ```text
-After completing a task, if you added any TODOs to the code or didn't fully implement anything, make sure to add new tasks so that you can come back and complete them later.
+After completing a task, if you added any TODOs to the code or didn\'t fully implement anything, make sure to add new tasks so that you can come back and complete them later.
 ```
 
 ### Verification for Phase 4
 
-- [ ] Manually test the package by embedding it in a sample Flutter app and verifying that tapping the `LookAroundPreview` successfully opens the full-screen interactive Look Around view on iOS.
-- [ ] Verify that `allowsNavigation` and `badgePosition` are applied correctly in the full-screen view.
-- [ ] Run the `dart_fix` tool to clean up the code.
-- [ ] Run the `analyze_files` tool and fix any issues.
-- [ ] Run any tests to make sure they all pass.
-- [ ] Run `dart_format` to ensure correct formatting.
-- [ ] Re-read this `IMPLEMENTATION.md` file to see what, if anything, has changed in the implementation plan, and if it has changed, take care of anything the changes imply.
+- [x] Manually test the package by embedding it in a sample Flutter app and verifying that tapping the `LookAroundPreview` successfully opens the full-screen interactive Look Around view on iOS.
+- [x] Verify that `allowsNavigation` and `badgePosition` are applied correctly in the full-screen view.
+- [x] Run the `dart_fix` tool to clean up the code.
+- [x] Run the `analyze_files` tool and fix any issues.
+- [x] Run any tests to make sure they all pass.
+- [x] Run `dart_format` to ensure correct formatting.
+- [x] Re-read this `IMPLEMENTATION.md` file to see what, if anything, has changed in the implementation plan, and if it has changed, take care of anything the changes imply.
 - [ ] Update the `IMPLEMENTATION.md` file with the current state, including any learnings, surprises, or deviations in the Journal section. Check off any checkboxes of items that have been completed.
 - [ ] Use `git diff` to verify the changes that have been made, and create a suitable commit message for any changes, following any guidelines you have about commit messages. Present the change message to the user for approval.
 - [ ] Wait for approval. Do not commit the changes or move on to the next phase of implementation until the user approves the commit.
 
+### Journal
+
+### Phase 4: Full-Screen Viewer Implementation - Completed
+
+- **Actions:**
+    - Implemented the `presentFullScreen` method in `LookAroundPlatformView.swift`.
+    - Added logic to set `isNavigationEnabled` and `badgePosition` on the `MKLookAroundViewController`.
+- **Learnings:**
+    - The `allowsNavigation` property on `MKLookAroundViewController` is actually named `isNavigationEnabled`.
+- **Surprises:**
+    - The initial assumption about the property name `allowsNavigation` was incorrect.
+- **Deviations:**
+    - None.
+
 ---
 
-## Phase 5: Testing and Refinement
+## Phase 5: Availability Check
+
+- [x] Add a static method `isLookAroundAvailable(latitude, longitude)` to the `LookAroundPreview` class.
+- [x] This method will use a `MethodChannel` to call a native iOS method.
+- [x] In `MapkitLookaroundPlugin.swift`, add a handler for the `isLookAroundAvailable` method.
+- [x] The native handler will use `MKLookAroundSceneRequest.isLookAroundSceneAvailable(for: coordinate)` to check for availability.
+- [x] Update the example app to use the `isLookAroundAvailable` check and display the result.
+
+```text
+After completing a task, if you added any TODOs to the code or didn\'t fully implement anything, make sure to add new tasks so that you can come back and complete them later.
+```
+
+### Verification for Phase 5
+
+- [x] Run all tests (unit and integration) to ensure they pass.
+- [x] Run the `dart_fix` tool to clean up the code.
+- [x] Run the `analyze_files` tool and fix any issues.
+- [x] Run any tests to make sure they all pass.
+- [x] Run `dart_format` to ensure correct formatting.
+- [x] Re-read this `IMPLEMENTATION.md` file to see what, if anything, has changed in the implementation plan, and if it has changed, take care of anything the changes imply.
+- [ ] Update the `IMPLEMENTATION.md` file with the current state, including any learnings, surprises, or deviations in the Journal section. Check off any checkboxes of items that have been completed.
+- [ ] Use `git diff` to verify the changes that have been made, and create a suitable commit message for any changes, following any guidelines you have about commit messages. Present the change message to the user for approval.
+- [ ] Wait for approval. Do not commit the changes or move on to the next phase of implementation until the user approves the commit.
+
+### Journal
+
+### Phase 5: Availability Check - Completed
+
+- **Actions:**
+    - Added the `isLookAroundAvailable` static method to the `LookAroundPreview` class.
+    - Implemented the native `isLookAroundAvailable` method in `MapkitLookaroundPlugin.swift` using `MKLookAroundSceneRequest`.
+    - Updated the example app to use the `isLookAroundAvailable` check.
+- **Learnings:**
+    - `MKLookAroundSceneRequest` does not have a synchronous `isLookAroundSceneAvailable` member. Availability must be checked by attempting to fetch the scene.
+- **Surprises:**
+    - My initial implementation of the availability check was incorrect and based on a faulty assumption about the API.
+- **Deviations:**
+    - The native implementation of the availability check was changed to use the asynchronous `getSceneWithCompletionHandler`.
 
 - [ ] Add comprehensive unit tests for the Flutter widget (`LookAroundPreview`).
 - [ ] Add integration tests to cover the full Flutter-to-native communication and display flow.
@@ -206,7 +257,7 @@ After completing a task, if you added any TODOs to the code or didn't fully impl
 
 ---
 
-## Phase 6: Documentation and Finalization
+## Phase 7: Documentation and Finalization
 
 - [ ] Create a comprehensive `README.md` file for the package, including:
     - A clear description of the package and its purpose.

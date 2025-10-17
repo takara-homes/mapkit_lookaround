@@ -8,6 +8,8 @@ class LookAroundPlatformView: NSObject, FlutterPlatformView {
     private var channel: FlutterMethodChannel
     private var latitude: Double = 0.0
     private var longitude: Double = 0.0
+    private var allowsNavigation: Bool = false
+    private var badgePosition: Int = 0
 
     init(
         frame: CGRect,
@@ -21,6 +23,8 @@ class LookAroundPlatformView: NSObject, FlutterPlatformView {
         if let dict = args as? [String: Any] {
             self.latitude = dict["latitude"] as? Double ?? 0.0
             self.longitude = dict["longitude"] as? Double ?? 0.0
+            self.allowsNavigation = dict["allowsNavigation"] as? Bool ?? false
+            self.badgePosition = dict["badgePosition"] as? Int ?? 0
         }
         
         super.init()
@@ -48,6 +52,15 @@ class LookAroundPlatformView: NSObject, FlutterPlatformView {
             request.getSceneWithCompletionHandler { (scene, error) in
                 if let scene = scene {
                     let lookAroundViewController = MKLookAroundViewController(scene: scene)
+                    lookAroundViewController.isNavigationEnabled = self.allowsNavigation
+                    switch self.badgePosition {
+                    case 1:
+                        lookAroundViewController.badgePosition = .topLeading
+                    case 2:
+                        lookAroundViewController.badgePosition = .topTrailing
+                    default:
+                        lookAroundViewController.badgePosition = .bottomTrailing
+                    }
                     if let rootViewController = UIApplication.shared.windows.first?.rootViewController {
                         rootViewController.present(lookAroundViewController, animated: true, completion: nil)
                     }
