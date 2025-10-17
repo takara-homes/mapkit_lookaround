@@ -5,17 +5,17 @@
 Pod::Spec.new do |s|
   s.name             = 'mapkit_lookaround'
   s.version          = '0.0.1'
-  s.summary          = 'A new Flutter plugin project.'
+  s.summary          = 'A Flutter package to display Apple MapKit Lookaround previews and full-screen views on iOS.'
   s.description      = <<-DESC
-A new Flutter plugin project.
+A Flutter package to display Apple MapKit Lookaround previews and full-screen views on iOS.
                        DESC
-  s.homepage         = 'http://example.com'
+  s.homepage         = 'https://github.com/your-github-account/mapkit_lookaround'
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'Your Company' => 'email@example.com' }
   s.source           = { :path => '.' }
   s.source_files = 'Classes/**/*'
   s.dependency 'Flutter'
-  s.platform = :ios, '13.0'
+  s.platform = :ios, '17.0'
 
   # Flutter.framework does not contain a i386 slice.
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }

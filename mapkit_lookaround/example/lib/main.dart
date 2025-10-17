@@ -16,7 +16,7 @@ class MyApp extends StatelessWidget {
         body: const Center(
           child: SizedBox(
             height: 300,
-            child: LookAroundPreview(latitude: 37.3348, longitude: -122.0089),
+            child: LookAroundPreview(latitude: 37.7955, longitude: -122.3937),
           ),
         ),
       ),

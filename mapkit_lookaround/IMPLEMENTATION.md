@@ -91,21 +91,21 @@ After completing a task, if you added any TODOs to the code or didn't fully impl
 
 ## Phase 3: Native iOS Platform View Implementation
 
-- [ ] In the `ios` directory (the Xcode project created in Phase 1):
+- [x] In the `ios` directory (the Xcode project created in Phase 1):
     - Open the `mapkit_lookaround.podspec` file and ensure it specifies iOS 16.0 or higher as the deployment target.
     - Open the `Classes/MapkitLookaroundPlugin.swift` file.
     - Register the `LookAroundPlatformViewFactory` with the `FlutterPluginRegistrar`.
-- [ ] Create `LookAroundPlatformViewFactory.swift`:
+- [x] Create `LookAroundPlatformViewFactory.swift`:
     - Implement `FlutterPlatformViewFactory`.
     - In `create(withFrame:viewIdentifier:arguments:)`, instantiate and return `LookAroundPlatformView`.
-- [ ] Create `LookAroundPlatformView.swift`:
+- [x] Create `LookAroundPlatformView.swift`:
     - Implement `FlutterPlatformView`.
     - Constructor takes `frame`, `viewIdentifier`, and `args`.
     - Parse `latitude`, `longitude`, `allowsNavigation`, and `badgePosition` from `args`.
     - Initialize a `MethodChannel` to handle calls from Flutter.
     - Host `LookAroundSwiftUIView` within a `UIHostingController` and add it as a subview.
     - Implement `handle(_ call: FlutterMethodCall, result: @escaping FlutterResult)` to listen for the `presentFullScreen` method call.
-- [ ] Create `LookAroundSwiftUIView.swift` (SwiftUI View):
+- [x] Create `LookAroundSwiftUIView.swift` (SwiftUI View):
     - Create a SwiftUI view that takes `latitude`, `longitude`, `allowsNavigation`, and `badgePosition` as `@Binding` or `State` properties.
     - Use `@State` to manage `MKLookAroundScene?` and `isLoading`, `errorMessage` properties.
     - In `onAppear`, perform an `MKLookAroundSceneRequest` using the provided `latitude` and `longitude`.
@@ -118,17 +118,37 @@ After completing a task, if you added any TODOs to the code or didn't fully impl
 
 ### Verification for Phase 3
 
-- [ ] Ensure the native iOS project compiles without errors.
-- [ ] Manually test the package by embedding it in a sample Flutter app and verifying that the `LookAroundPreview` widget displays correctly on iOS.
-- [ ] Verify that parameters passed from Flutter (latitude, longitude, allowsNavigation, badgePosition) are correctly received and applied on the native side.
-- [ ] Run the `dart_fix` tool to clean up the code.
-- [ ] Run the `analyze_files` tool and fix any issues.
-- [ ] Run any tests to make sure they all pass.
-- [ ] Run `dart_format` to ensure correct formatting.
-- [ ] Re-read this `IMPLEMENTATION.md` file to see what, if anything, has changed in the implementation plan, and if it has changed, take care of anything the changes imply.
+- [x] Ensure the native iOS project compiles without errors.
+- [x] Manually test the package by embedding it in a sample Flutter app and verifying that the `LookAroundPreview` widget displays correctly on iOS.
+- [x] Verify that parameters passed from Flutter (latitude, longitude, allowsNavigation, badgePosition) are correctly received and applied on the native side.
+- [x] Run the `dart_fix` tool to clean up the code.
+- [x] Run the `analyze_files` tool and fix any issues.
+- [x] Run any tests to make sure they all pass.
+- [x] Run `dart_format` to ensure correct formatting.
+- [x] Re-read this `IMPLEMENTATION.md` file to see what, if anything, has changed in the implementation plan, and if it has changed, take care of anything the changes imply.
 - [ ] Update the `IMPLEMENTATION.md` file with the current state, including any learnings, surprises, or deviations in the Journal section. Check off any checkboxes of items that have been completed.
 - [ ] Use `git diff` to verify the changes that have been made, and create a suitable commit message for any changes, following any guidelines you have about commit messages. Present the change message to the user for approval.
 - [ ] Wait for approval. Do not commit the changes or move on to the next phase of implementation until the user approves the commit.
+
+### Journal
+
+### Phase 3: Native iOS Platform View Implementation - Completed
+
+- **Actions:**
+    - Updated `mapkit_lookaround.podspec` to set iOS deployment target to 17.0.
+    - Updated `example/ios/Podfile` to set iOS deployment target to 17.0.
+    - Modified `Classes/MapkitLookaroundPlugin.swift` to register `LookAroundPlatformViewFactory`.
+    - Created `LookAroundPlatformViewFactory.swift`.
+    - Created `LookAroundPlatformView.swift` to host the SwiftUI view and handle method calls.
+    - Created `LookAroundSwiftUIView.swift` (SwiftUI View) to display `MapKit.LookAroundPreview` and fetch `MKLookAroundScene`.
+    - Corrected the usage of `MapKit.LookAroundPreview` in `LookAroundSwiftUIView.swift` to pass `$lookAroundScene` as a `Binding`.
+- **Learnings:**
+    - `LookAroundPreview` requires iOS 17.0 or newer.
+    - The `scene` parameter of `MapKit.LookAroundPreview` expects a `Binding<MKLookAroundScene?>` when used in a SwiftUI `View` that manages the scene with `@State`.
+- **Surprises:**
+    - The persistent Swift compiler error regarding `Binding` until the iOS deployment target was correctly identified as the root cause.
+- **Deviations:**
+    - Had to explicitly update deployment targets in both `podspec` and `Podfile` to 17.0.
 
 ---
 

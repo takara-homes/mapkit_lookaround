@@ -1,0 +1,61 @@
+import Flutter
+import UIKit
+import SwiftUI
+import MapKit
+
+class LookAroundPlatformView: NSObject, FlutterPlatformView {
+    private var _view: UIView
+    private var channel: FlutterMethodChannel
+    private var latitude: Double = 0.0
+    private var longitude: Double = 0.0
+
+    init(
+        frame: CGRect,
+        viewIdentifier viewId: Int64,
+        arguments args: Any?,
+        binaryMessenger messenger: FlutterBinaryMessenger?
+    ) {
+        _view = UIView()
+        channel = FlutterMethodChannel(name: "com.example/mapkit_lookaround_preview_\(viewId)", binaryMessenger: messenger!)
+        
+        if let dict = args as? [String: Any] {
+            self.latitude = dict["latitude"] as? Double ?? 0.0
+            self.longitude = dict["longitude"] as? Double ?? 0.0
+        }
+        
+        super.init()
+        
+        let lookAroundSwiftUIView = LookAroundSwiftUIView(channel: channel, args: args)
+        let hostingController = UIHostingController(rootView: lookAroundSwiftUIView)
+        hostingController.view.frame = _view.bounds
+        hostingController.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        _view.addSubview(hostingController.view)
+        
+        channel.setMethodCallHandler({
+            [weak self] (call: FlutterMethodCall, result: @escaping FlutterResult) -> Void in
+            self?.handle(call, result: result)
+        })
+    }
+
+    func view() -> UIView {
+        return _view
+    }
+
+    func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        if call.method == "presentFullScreen" {
+            let coordinate = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+            let request = MKLookAroundSceneRequest(coordinate: coordinate)
+            request.getSceneWithCompletionHandler { (scene, error) in
+                if let scene = scene {
+                    let lookAroundViewController = MKLookAroundViewController(scene: scene)
+                    if let rootViewController = UIApplication.shared.windows.first?.rootViewController {
+                        rootViewController.present(lookAroundViewController, animated: true, completion: nil)
+                    }
+                }
+            }
+            result(nil)
+        } else {
+            result(FlutterMethodNotImplemented)
+        }
+    }
+}
