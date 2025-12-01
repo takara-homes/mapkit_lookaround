@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workspace
+   version = "1.0">
+   <FileRef
+      location = "group:Runner.xcodeproj">
+   </FileRef>
+   <FileRef
+      location = "group:Pods/Pods.xcodeproj">
+   </FileRef>
+   <FileRef
+      location = "group:Podfile_fix">
+   </FileRef>
+   <FileRef
+      location = "group:pubspec_fix_example.yaml">
+   </FileRef>
+   <FileRef
+      location = "group:Podfile_ios15">
+   </FileRef>
+   <FileRef
+      location = "group:Info.plist_example">
+   </FileRef>
+</Workspace>
