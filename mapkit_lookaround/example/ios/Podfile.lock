@@ -2,7 +2,7 @@ PODS:
   - Flutter (1.0.0)
   - integration_test (0.0.1):
     - Flutter
-  - mapkit_lookaround (0.0.1):
+  - mapkit_lookaround (0.2.1):
     - Flutter
 
 DEPENDENCIES:
@@ -21,8 +21,8 @@ EXTERNAL SOURCES:
 SPEC CHECKSUMS:
   Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
   integration_test: 4a889634ef21a45d28d50d622cf412dc6d9f586e
-  mapkit_lookaround: eaff603c3635f44dcafbf311f70f6d8a82236a38
+  mapkit_lookaround: cd746fedb8dc79a7b9342dd167cb9bdcb0c29298
 
-PODFILE CHECKSUM: 912e34f102da91123e38965ab4e5b3fb21e195f0
+PODFILE CHECKSUM: 618c1d70cb0426b1897ac65b64337947a0ff1b1d
 
 COCOAPODS: 1.16.2

@@ -2,14 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-enum BadgePosition {
-  bottomTrailing,
-  topLeading,
-  topTrailing,
-}
+enum BadgePosition { bottomTrailing, topLeading, topTrailing }
 
 class LookAroundPreview extends StatefulWidget {
-  static const MethodChannel _channel = MethodChannel('com.example/mapkit_lookaround');
+  static const MethodChannel _channel = MethodChannel(
+    'com.example/mapkit_lookaround',
+  );
 
   static Future<bool> isLookAroundAvailable({
     required double latitude,
@@ -23,6 +21,7 @@ class LookAroundPreview extends StatefulWidget {
       'longitude': longitude,
     });
   }
+
   final double latitude;
   final double longitude;
   final bool allowsNavigation;

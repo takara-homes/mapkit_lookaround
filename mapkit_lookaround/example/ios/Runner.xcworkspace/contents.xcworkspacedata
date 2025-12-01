@@ -7,4 +7,16 @@
    <FileRef
       location = "group:Pods/Pods.xcodeproj">
    </FileRef>
+   <FileRef
+      location = "group:Podfile_fix">
+   </FileRef>
+   <FileRef
+      location = "group:pubspec_fix_example.yaml">
+   </FileRef>
+   <FileRef
+      location = "group:Podfile_ios15">
+   </FileRef>
+   <FileRef
+      location = "group:Info.plist_example">
+   </FileRef>
 </Workspace>
