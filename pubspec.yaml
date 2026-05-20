@@ -1,6 +1,6 @@
 name: mapkit_lookaround
 description: "A Flutter package to display Apple MapKit Lookaround previews and full-screen views on iOS."
-version: 0.2.0
+version: 0.3.0
 
 environment:
   sdk: ^3.11.0

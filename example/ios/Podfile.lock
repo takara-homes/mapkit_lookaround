@@ -1,28 +1,16 @@
 PODS:
   - Flutter (1.0.0)
-  - integration_test (0.0.1):
-    - Flutter
-  - mapkit_lookaround (0.2.1):
-    - Flutter
 
 DEPENDENCIES:
   - Flutter (from `Flutter`)
-  - integration_test (from `.symlinks/plugins/integration_test/ios`)
-  - mapkit_lookaround (from `.symlinks/plugins/mapkit_lookaround/ios`)
 
 EXTERNAL SOURCES:
   Flutter:
     :path: Flutter
-  integration_test:
-    :path: ".symlinks/plugins/integration_test/ios"
-  mapkit_lookaround:
-    :path: ".symlinks/plugins/mapkit_lookaround/ios"
 
 SPEC CHECKSUMS:
   Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
-  integration_test: 4a889634ef21a45d28d50d622cf412dc6d9f586e
-  mapkit_lookaround: cd746fedb8dc79a7b9342dd167cb9bdcb0c29298
 
-PODFILE CHECKSUM: 618c1d70cb0426b1897ac65b64337947a0ff1b1d
+PODFILE CHECKSUM: acc5177911fb354fd44f85621bea8bf8dc16df3c
 
 COCOAPODS: 1.16.2
