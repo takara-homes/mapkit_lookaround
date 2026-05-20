@@ -1,0 +1,9 @@
+{
+  "skills": {
+    "disabled": [
+      "flutter-control-and-screenshot",
+      "install-flutter-from-git",
+      "find-skills"
+    ]
+  }
+}
